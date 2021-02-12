@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
   "title": "Request.Equity.Option.Non_Standard.InstRefDataReporting",
-  "LastModifyDateTime": "2020-04-28T13:18:25",
+  "LastModifyDateTime": "2020-11-04T07:27:34",
   "description": "Request template for Equity Option Non_Standard",
   "copyright": "Copyright © 2020 The Derivatives Service Bureau (DSB) Limited. All Rights Reserved.",
   "type": "object",
@@ -119,20 +119,34 @@
           },
           "additionalProperties": false
         },
-        "StrikePrice": {
-          "title": "Strike Price",
+        "StrikePriceType": {
+          "title": "StrikePriceType",
           "type": "object",
           "oneOf": [
             {
               "type": "object",
-              "title": "value",
+              "title": "Monetary Value",
+              "options": {
+                "disable_properties": false
+              },
               "properties": {
+                "StrikePriceType": {
+                  "default": "Monetary Value",
+                  "title": "Strike Price Type",
+                  "type": "string",
+                  "enum": [
+                    "Monetary Value"
+                  ]
+                },
                 "StrikePrice": {
                   "title": "Strike Price",
                   "description": "Predetermined price at which the holder will have to buy or sell the underlying instrument, or an indication that the price cannot be determined at the time of execution",
                   "type": "number",
-                  "minimum": 0,
-                  "exclusiveMinimum": false
+                  "highPrecisionNumber": true,
+                  "minimum": -1000000000000000000,
+                  "exclusiveMinimum": true,
+                  "maximum": 1000000000000000000,
+                  "exclusiveMaximum": true
                 },
                 "StrikePriceCurrency": {
                   "$ref": "../../codesets/ISOCurrencyCode.json",
@@ -141,15 +155,115 @@
                 }
               },
               "required": [
+                "StrikePriceType",
                 "StrikePrice"
               ],
               "additionalProperties": false
             },
             {
               "type": "object",
-              "title": "PNDG",
+              "title": "Percentage",
               "properties": {
+                "StrikePriceType": {
+                  "default": "Percentage",
+                  "title": "Strike Price Type",
+                  "type": "string",
+                  "enum": [
+                    "Percentage"
+                  ]
+                },
                 "StrikePrice": {
+                  "title": "Strike Price",
+                  "description": "Predetermined price at which the holder will have to buy or sell the underlying instrument, or an indication that the price cannot be determined at the time of execution",
+                  "type": "number",
+                  "highPrecisionNumber": true,
+                  "minimum": -100000000000,
+                  "exclusiveMinimum": true,
+                  "maximum": 100000000000,
+                  "exclusiveMaximum": true
+                }
+              },
+              "required": [
+                "StrikePriceType",
+                "StrikePrice"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "title": "Yield",
+              "properties": {
+                "StrikePriceType": {
+                  "default": "Yield",
+                  "title": "Strike Price Type",
+                  "type": "string",
+                  "enum": [
+                    "Yield"
+                  ]
+                },
+                "StrikePrice": {
+                  "title": "Strike Price",
+                  "description": "Predetermined price at which the holder will have to buy or sell the underlying instrument, or an indication that the price cannot be determined at the time of execution",
+                  "type": "number",
+                  "highPrecisionNumber": true,
+                  "minimum": -100000000000,
+                  "exclusiveMinimum": true,
+                  "maximum": 100000000000,
+                  "exclusiveMaximum": true
+                }
+              },
+              "required": [
+                "StrikePriceType",
+                "StrikePrice"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "title": "Basis Points",
+              "properties": {
+                "StrikePriceType": {
+                  "default": "Basis Points",
+                  "title": "Strike Price Type",
+                  "type": "string",
+                  "enum": [
+                    "Basis Points"
+                  ]
+                },
+                "StrikePrice": {
+                  "title": "Strike Price",
+                  "description": "Predetermined price at which the holder will have to buy or sell the underlying instrument, or an indication that the price cannot be determined at the time of execution",
+                  "type": "number",
+                  "highPrecisionNumber": true,
+                  "minimum": -1000000000000000000,
+                  "exclusiveMinimum": true,
+                  "maximum": 1000000000000000000,
+                  "exclusiveMaximum": true
+                }
+              },
+              "required": [
+                "StrikePriceType",
+                "StrikePrice"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "title": "No Price",
+              "options": {
+                "disable_properties": false
+              },
+              "properties": {
+                "StrikePriceType": {
+                  "default": "No Price",
+                  "title": "Strike Price Type",
+                  "type": "string",
+                  "enum": [
+                    "No Price"
+                  ]
+                },
+                "StrikePrice": {
+                  "default": "PNDG",
                   "title": "Strike Price",
                   "description": "Predetermined price at which the holder will have to buy or sell the underlying instrument, or an indication that the price cannot be determined at the time of execution",
                   "type": "string",
@@ -159,9 +273,15 @@
                   "elaboration": {
                     "PNDG": "PNDG"
                   }
+                },
+                "StrikePriceCurrency": {
+                  "$ref": "../../codesets/ISOCurrencyCode.json",
+                  "title": "Strike Price Currency",
+                  "description": "Currency code of the Strike price"
                 }
               },
               "required": [
+                "StrikePriceType",
                 "StrikePrice"
               ],
               "additionalProperties": false
@@ -288,7 +408,7 @@
         "ExpiryDate",
         "PriceMultiplier",
         "Underlying",
-        "StrikePrice",
+        "StrikePriceType",
         "UnderlyingAssetType",
         "ValuationMethodorTrigger",
         "DeliveryType"
